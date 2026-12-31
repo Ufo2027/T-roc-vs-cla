@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>T-Roc vs CLA / Tiguan</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1d4ed8;
+      --green-bg: #ecfdf5;
+      --green-text: #065f46;
+      --green-border: #a7f3d0;
+      --red-bg: #fef2f2;
+      --red-text: #991b1b;
+      --red-border: #fecaca;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      padding-bottom: 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding-top: 8px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .input-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .input-label span.sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 17px;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fafafa;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .btn-fetch {
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--primary);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .btn-fetch:active {
+      opacity: 0.7;
+    }
+
+    .rate-status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .result-card {
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+    }
+
+    .result-card.positive {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .result-card.negative {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .result-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+    }
+
+    .stat-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .verdict {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1.5px solid rgba(0, 0, 0, 0.08);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .verdict-sub {
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    .btn-reset {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>T-Roc vs CLA / Tiguan</h1>
+      <p>9 Aralık 2026 bazlı fırsat maliyeti hesabı</p>
+    </header>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Güncel Veriler</span>
+      </div>
+
+      <div class="input-group">
+        <div class="input-label">
+          <label for="usdRate">USD / TRY Kuru</label>
+          <span class="sub">Başlangıç: 51,00 ₺</span>
+        </div>
+        <div class="input-row">
+          <input type="number" id="usdRate" step="0.01" inputmode="decimal" value="51" />
+          <button type="button" class="btn-fetch" id="fetchRateBtn">Kuru Çek</button>
+        </div>
+        <div class="rate-status" id="rateStatus">İstersen internetten çekebilir veya elle yazabilirsin.</div>
+      </div>
+
+      <div class="input-group">
+        <div class="input-label">
+          <label for="trocPrice">T-Roc 2. El Güncel (TL)</label>
+          <span class="sub">Başlangıç: 2.670.000</span>
+        </div>
+        <input type="text" id="trocPrice" inputmode="numeric" value="2.670.000" />
+      </div>
+
+      <div class="input-group">
+        <div class="input-label">
+          <label for="claPrice">Mercedes-Benz CLA Güncel (TL)</label>
+          <span class="sub">Başlangıç: 4.500.000</span>
+        </div>
+        <input type="text" id="claPrice" inputmode="numeric" value="4.500.000" />
+      </div>
+
+      <div class="input-group">
+        <div class="input-label">
+          <label for="tiguanPrice">VW Tiguan Elegance Güncel (TL)</label>
+          <span class="sub">Başlangıç: 3.378.000</span>
+        </div>
+        <input type="text" id="tiguanPrice" inputmode="numeric" value="3.378.000" />
+      </div>
+    </div>
+
+    <!-- CLA Sonuç Kartı -->
+    <div class="result-card" id="claResultCard">
+      <div class="result-header">
+        <h2>Mercedes-Benz CLA</h2>
+        <span class="badge" id="claBadge">Hesaplanıyor</span>
+      </div>
+      <div class="stat-row">
+        <span>Kenardaki Dolar (36.000 $)</span>
+        <strong id="claCashTL">-</strong>
+      </div>
+      <div class="stat-row">
+        <span>T-Roc + Dolar Toplam Güç</span>
+        <strong id="claTotalPower">-</strong>
+      </div>
+      <div class="stat-row">
+        <span>Güncel CLA Fiyatı</span>
+        <strong id="claTargetTL">-</strong>
+      </div>
+      <div class="verdict" id="claVerdict">-</div>
+      <div class="verdict-sub" id="claVerdictSub"></div>
+    </div>
+
+    <!-- Tiguan Sonuç Kartı -->
+    <div class="result-card" id="tiguanResultCard">
+      <div class="result-header">
+        <h2>VW Tiguan Elegance</h2>
+        <span class="badge" id="tiguanBadge">Hesaplanıyor</span>
+      </div>
+      <div class="stat-row">
+        <span>Kenardaki Dolar (14.000 $)</span>
+        <strong id="tiguanCashTL">-</strong>
+      </div>
+      <div class="stat-row">
+        <span>T-Roc + Dolar Toplam Güç</span>
+        <strong id="tiguanTotalPower">-</strong>
+      </div>
+      <div class="stat-row">
+        <span>Güncel Tiguan Fiyatı</span>
+        <strong id="tiguanTargetTL">-</strong>
+      </div>
+      <div class="verdict" id="tiguanVerdict">-</div>
+      <div class="verdict-sub" id="tiguanVerdictSub"></div>
+    </div>
+
+    <button type="button" class="btn-reset" id="resetBtn">9 Aralık 2026 Değerlerine Sıfırla</button>
+
+    <div class="footer-note">
+      Sade kıyaslama • Masraf ve faiz dahil değildir
+    </div>
+  </div>
+
+  <script>
+    const CLA_USD_DIFF = 36000;
+    const TIGUAN_USD_DIFF = 14000;
+
+    const usdRateEl = document.getElementById("usdRate");
+    const trocPriceEl = document.getElementById("trocPrice");
+    const claPriceEl = document.getElementById("claPrice");
+    const tiguanPriceEl = document.getElementById("tiguanPrice");
+    const rateStatusEl = document.getElementById("rateStatus");
+    const fetchRateBtn = document.getElementById("fetchRateBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function parseTRNumber(str) {
+      if (!str) return 0;
+      const cleaned = String(str).replace(/[^\d]/g, "");
+      return parseInt(cleaned, 10) || 0;
+    }
+
+    function formatTL(num) {
+      return new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(num)) + " TL";
+    }
+
+    function formatUSD(num) {
+      return new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(num)) + " $";
+    }
+
+    function formatInputWithDots(el) {
+      const val = parseTRNumber(el.value);
+      el.value = val ? new Intl.NumberFormat("tr-TR").format(val) : "";
+    }
+
+    function updateResult(prefix, targetPrice, usdDiff, trocPrice, rate, carName) {
+      const cashTL = usdDiff * rate;
+      const totalPowerTL = trocPrice + cashTL;
+      const diffTL = totalPowerTL - targetPrice;
+      const diffUSD = rate > 0 ? diffTL / rate : 0;
+
+      const card = document.getElementById(prefix + "ResultCard");
+      const badge = document.getElementById(prefix + "Badge");
+      const cashEl = document.getElementById(prefix + "CashTL");
+      const powerEl = document.getElementById(prefix + "TotalPower");
+      const targetEl = document.getElementById(prefix + "TargetTL");
+      const verdictEl = document.getElementById(prefix + "Verdict");
+      const verdictSubEl = document.getElementById(prefix + "VerdictSub");
+
+      cashEl.textContent = formatTL(cashTL);
+      powerEl.textContent = formatTL(totalPowerTL);
+      targetEl.textContent = formatTL(targetPrice);
+
+      card.classList.remove("positive", "negative");
+
+      if (diffTL >= 0) {
+        card.classList.add("positive");
+        badge.textContent = "KÂRDASIN";
+        verdictEl.textContent = `İyi ki T-Roc almışım! +${formatTL(diffTL)} (+${formatUSD(diffUSD)})`;
+        verdictSubEl.textContent = `T-Roc'u satıp ${formatUSD(usdDiff)} bozdurunca ${carName} alabiliyorsun ve üstüne para kalıyor.`;
+      } else {
+        card.classList.add("negative");
+        badge.textContent = "AÇIK VAR";
+        const absTL = Math.abs(diffTL);
+        const absUSD = Math.abs(diffUSD);
+        verdictEl.textContent = `Keşke baştan ${carName} alsaymışım! -${formatTL(absTL)} (-${formatUSD(absUSD)})`;
+        verdictSubEl.textContent = `Bugün ${carName} almak için üzerine bu kadar eklemen gerekiyor.`;
+      }
+    }
+
+    function calculateAll() {
+      const rate = parseFloat(usdRateEl.value) || 0;
+      const trocPrice = parseTRNumber(trocPriceEl.value);
+      const claPrice = parseTRNumber(claPriceEl.value);
+      const tiguanPrice = parseTRNumber(tiguanPriceEl.value);
+
+      updateResult("cla", claPrice, CLA_USD_DIFF, trocPrice, rate, "CLA");
+      updateResult("tiguan", tiguanPrice, TIGUAN_USD_DIFF, trocPrice, rate, "Tiguan");
+    }
+
+    async function fetchLiveRate() {
+      rateStatusEl.textContent = "Güncel kur çekiliyor...";
+      fetchRateBtn.disabled = true;
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/USD");
+        if (!res.ok) throw new Error("API hatası");
+        const data = await res.json();
+        if (data && data.rates && data.rates.TRY) {
+          const liveRate = data.rates.TRY;
+          usdRateEl.value = liveRate.toFixed(2);
+          rateStatusEl.textContent = `Canlı kur alındı: 1 $ = ${liveRate.toFixed(2)} TL (istersen değiştirebilirsin)`;
+          calculateAll();
+        } else {
+          throw new Error("TRY bulunamadı");
+        }
+      } catch (e) {
+        rateStatusEl.textContent = "Kur çekilemedi. İnternet bağlantını kontrol edip elle girebilirsin.";
+      } finally {
+        fetchRateBtn.disabled = false;
+      }
+    }
+
+    [trocPriceEl, claPriceEl, tiguanPriceEl].forEach((el) => {
+      el.addEventListener("input", () => {
+        formatInputWithDots(el);
+        calculateAll();
+      });
+    });
+
+    usdRateEl.addEventListener("input", calculateAll);
+    fetchRateBtn.addEventListener("click", fetchLiveRate);
+
+    resetBtn.addEventListener("click", () => {
+      usdRateEl.value = "51";
+      trocPriceEl.value = "2.670.000";
+      claPriceEl.value = "4.500.000";
+      tiguanPriceEl.value = "3.378.000";
+      rateStatusEl.textContent = "9 Aralık 2026 değerlerine sıfırlandı.";
+      calculateAll();
+    });
+
+    // İlk açılışta hesapla ve güncel kuru dene
+    calculateAll();
+    fetchLiveRate();
+  </script>
+</body>
+</html>
